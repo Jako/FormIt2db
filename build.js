@@ -63,6 +63,13 @@ async function taskBump() {
         search: /[*-] PHP (v)?\d.\d.*/g,
         replace: '* PHP ' + phpversion + '+'
     }], 'requirements in');
+    await replaceInFile('_build/config.json', [{
+        search: /("name": "php",\s*"version": ")>=?[^"]*(")/g,
+        replace: '$1>=' + phpversion + '$2'
+    }, {
+        search: /("name": "modx",\s*"version": ")>=?[^"]*(")/g,
+        replace: '$1>=' + modxversion + '$2'
+    }], 'requirements in');
     const buildFiles = [
         '_build/config.json',
     ];

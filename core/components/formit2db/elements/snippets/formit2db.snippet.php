@@ -23,8 +23,11 @@ $paramname = $modx->getOption('paramname', $scriptProperties, '', true);
 $fieldname = $modx->getOption('fieldname', $scriptProperties, $paramname, true);
 $arrayFormat = $modx->getOption('arrayFormat', $scriptProperties, 'csv', true);
 $arrayFields = $modx->fromJson($modx->getOption('arrayFields', $scriptProperties, '[]', true));
+$arrayFields = is_array($arrayFields) ? $arrayFields : [];
 $removeFields = $modx->fromJson($modx->getOption('removeFields', $scriptProperties, '[]', true));
+$removeFields = is_array($removeFields) ? $removeFields : [];
 $allowFields = $modx->fromJson($modx->getOption('allowFields', $scriptProperties, '[]', true));
+$allowFields = is_array($allowFields) ? $allowFields : [];
 $autoPackage = (boolean)$modx->getOption('autoPackage', $scriptProperties, false);
 
 $packagepath = $modx->getOption($packagename . '.core_path', null, $modx->getOption('core_path') . 'components/' . $packagename . '/');
@@ -61,8 +64,10 @@ if ($autoPackage) {
 }
 
 if ($fieldname) {
-    if ($requestParams = $modx->request->getParameters(array($paramname), 'POST')) {
-        $where = (is_array($where)) ? array_merge($where, $requestParams) : $requestParams;
+    $requestParams = $modx->request->getParameters(array($paramname), 'POST');
+    if (isset($requestParams[$paramname])) {
+        $fieldValue = array($fieldname => $requestParams[$paramname]);
+        $where = (is_array($where)) ? array_merge($where, $fieldValue) : $fieldValue;
     }
 }
 
@@ -85,10 +90,8 @@ if (!is_object($dataobject) || !($dataobject instanceof xPDOObject)) {
 $formFields = $hook->getValues();
 foreach ($formFields as $field => $value) {
     if (!in_array($field, $removeFields)) {
-        if (empty($allowFields) ||
-            (is_array($allowFields)) && in_array($field, $allowFields)
-        ) {
-            if (in_array($field, $arrayFields)) {
+        if (empty($allowFields) || in_array($field, $allowFields)) {
+            if (in_array($field, $arrayFields) && is_array($value)) {
                 switch ($arrayFormat) {
                     case 'json':
                         $value = json_encode($value);

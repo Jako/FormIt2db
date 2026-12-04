@@ -23,7 +23,9 @@ $paramname = $modx->getOption('paramname', $scriptProperties, '', true);
 $fieldname = $modx->getOption('fieldname', $scriptProperties, $paramname, true);
 $arrayFormat = $modx->getOption('arrayFormat', $scriptProperties, 'csv', true);
 $arrayFields = $modx->fromJson($modx->getOption('arrayFields', $scriptProperties, '[]', true));
+$arrayFields = is_array($arrayFields) ? $arrayFields : [];
 $ignoreFields = $modx->fromJson($modx->getOption('ignoreFields', $scriptProperties, '[]', true));
+$ignoreFields = is_array($ignoreFields) ? $ignoreFields : [];
 $notFoundRedirect = (integer)$modx->getOption('notFoundRedirect', $scriptProperties, '0', true);
 $autoPackage = (boolean)$modx->getOption('autoPackage', $scriptProperties, false);
 
@@ -61,8 +63,10 @@ if ($autoPackage) {
 }
 
 if ($fieldname) {
-    if ($requestParams = $modx->request->getParameters(array($paramname), 'REQUEST')) {
-        $where = (is_array($where)) ? array_merge($where, $requestParams) : $requestParams;
+    $requestParams = $modx->request->getParameters(array($paramname), 'REQUEST');
+    if (isset($requestParams[$paramname])) {
+        $fieldValue = array($fieldname => $requestParams[$paramname]);
+        $where = (is_array($where)) ? array_merge($where, $fieldValue) : $fieldValue;
     }
 }
 
@@ -72,8 +76,9 @@ if (is_array($where)) {
         foreach ($formFields as $field => $value) {
             if (in_array($field, $ignoreFields)) {
                 unset($formFields[$field]);
+                continue;
             }
-            if (in_array($field, $arrayFields)) {
+            if (in_array($field, $arrayFields) && is_string($value)) {
                 switch ($arrayFormat) {
                     case 'json':
                         $formFields[$field] = $value;

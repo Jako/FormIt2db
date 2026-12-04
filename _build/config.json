@@ -14,7 +14,7 @@
           "properties": [
             {
               "name": "prefix",
-              "options": ""
+              "value": ""
             },
             {
               "name": "packagename",
@@ -81,7 +81,7 @@
           "properties": [
             {
               "name": "prefix",
-              "options": ""
+              "value": ""
             },
             {
               "name": "packagename",

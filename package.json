@@ -1,10 +1,10 @@
 {
-  "fullname": "FormIt2DB",
+  "fullname": "FormIt2db",
   "name": "formit2db",
-  "description": "FormIt hooks for saving/retreiving xPDO objects",
+  "description": "FormIt hooks for saving/retrieving xPDO objects",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "1.1.7-pl2",
+  "version": "1.1.8",
   "phpversion": "5.6",
   "modxversion": "2.6",
   "startYear": "2013",

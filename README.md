@@ -1,11 +1,11 @@
 # FormIt2db/db2FormIt
 
-FormIt hooks for saving/retreiving xPDO objects.
+FormIt hooks for saving/retrieving xPDO objects.
 
 ## Features
 
 FormIt2db/db2FormIt are two small snippets to save xPDO objects during FormIt
-posts and retreive them before displaying FormIt forms.
+posts and retrieve them before displaying FormIt forms.
 
 ## Credits
 

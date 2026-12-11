@@ -1,6 +1,6 @@
 # FormIt2db/db2FormIt
 
-FormIt hooks for saving/retreiving xPDO objects.
+FormIt hooks for saving/retrieving xPDO objects.
 
 ## Credits
 
@@ -15,7 +15,7 @@ https://forums.modx.com/thread/32560/formit2db-with-autocreate-schema-classes
 ### Features
 
 * Save xPDO objects during FormIt posts.
-* Retreive xPDO objects before displaying FormIt forms.
+* Retrieve xPDO objects before displaying FormIt forms.
 
 ### License
 

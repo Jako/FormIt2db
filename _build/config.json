@@ -1,9 +1,9 @@
 {
   "name": "FormIt2db",
   "lowCaseName": "formit2db",
-  "description": "FormIt hooks for saving/retreiving xPDO objects",
+  "description": "FormIt hooks for saving/retrieving xPDO objects",
   "author": "Thomas Jakobi",
-  "version": "1.1.7-pl2",
+  "version": "1.1.8",
   "package": {
     "elements": {
       "snippets": [
@@ -14,7 +14,7 @@
           "properties": [
             {
               "name": "prefix",
-              "options": ""
+              "value": ""
             },
             {
               "name": "packagename",
@@ -71,6 +71,11 @@
               "name": "autoPackage",
               "type": "combo-boolean",
               "value": false
+            },
+            {
+              "name": "updateOnly",
+              "type": "combo-boolean",
+              "value": false
             }
           ]
         },
@@ -81,7 +86,7 @@
           "properties": [
             {
               "name": "prefix",
-              "options": ""
+              "value": ""
             },
             {
               "name": "packagename",

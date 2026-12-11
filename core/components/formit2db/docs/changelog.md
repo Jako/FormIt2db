@@ -5,13 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.8] - 2026-12-11
+
+### Added
+
+- Add the `updateOnly` property to the FormIt2db snippet: stop with an error instead of creating a new row
 
 ### Fixed
 
-- Fix the `fieldname` property being ignored: the row to update/retrieve was always matched against a column named after `paramname` instead of `fieldname` (**note:** this changes behavior on any install where `fieldname` was set to something other than `paramname`, now matching the documented behavior)
-- Fix an uncaught `TypeError` (fatal error) on PHP 8 when `arrayFields`, `removeFields`, `allowFields` or `ignoreFields` contain invalid JSON, or a field value has an unexpected type
-- Fix a field listed in both `ignoreFields` and `arrayFields` reappearing in the result after being removed
+- Fix the `fieldname` property being ignored (**note:** this changes behavior, if `fieldname` differs from `paramname`)
+- Fix PHP 8 errors with invalid JSON in `arrayFields`, `removeFields` and `ignoreFields` and with single values in array fields
+- Stop FormIt2db with an error if `allowFields` contains invalid JSON, instead of allowing all fields
+- Don't change the primary key of an existing row, ignore empty and array values of the `paramname` param and an empty `where` in FormIt2db
+- Fix ignored fields being restored by `arrayFields` and empty array fields in db2FormIt
+- Fix the `autoPackage` model being generated in every request and the permissions of its folders
+- Fix the `prefix` property definition and the repository links in the documentation
 
 ## [1.1.7] - 2026-10-14
 

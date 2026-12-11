@@ -1,6 +1,6 @@
 [project]
 site_name = "FormIt2db"
-site_description = "Documentation for FormIt2db, two FormIt hooks for saving/retreiving xPDO objects."
+site_description = "Documentation for FormIt2db, two FormIt hooks for saving/retrieving xPDO objects."
 site_author = "Treehill Studio"
 site_url = "https://jako.github.io/FormIt2db/"
 repo_url = "https://github.com/Jako/FormIt2db/"

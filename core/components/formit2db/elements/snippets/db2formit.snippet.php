@@ -83,11 +83,13 @@ if (!empty($where) && is_array($where)) {
     if ($dataobject = $modx->getObject($classname, $where)) {
         $formFields = $dataobject->toArray();
         foreach ($formFields as $field => $value) {
-            if (in_array($field, $ignoreFields)) {
+            // Numeric field names are integer array keys
+            $field = (string)$field;
+            if (in_array($field, $ignoreFields, true)) {
                 unset($formFields[$field]);
                 continue;
             }
-            if (in_array($field, $arrayFields)) {
+            if (in_array($field, $arrayFields, true)) {
                 switch ($arrayFormat) {
                     case 'json':
                         // Keep valid JSON, everything else (i.e. NULL) is an empty array

@@ -3,7 +3,7 @@
   "lowCaseName": "formit2db",
   "description": "FormIt hooks for saving/retrieving xPDO objects",
   "author": "Thomas Jakobi",
-  "version": "1.1.8",
+  "version": "1.2.0",
   "package": {
     "elements": {
       "snippets": [

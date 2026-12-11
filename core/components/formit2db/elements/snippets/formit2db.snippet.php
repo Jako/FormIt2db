@@ -131,14 +131,16 @@ if (!$dataobject->isNew()) {
 
 $formFields = $hook->getValues();
 foreach ($formFields as $field => $value) {
-    if (in_array($field, $protectedFields)) {
+    // Numeric field names are integer array keys
+    $field = (string)$field;
+    if (in_array($field, $protectedFields, true)) {
         continue;
     }
-    if (!in_array($field, $removeFields)) {
+    if (!in_array($field, $removeFields, true)) {
         if (empty($allowFields) ||
-            (is_array($allowFields)) && in_array($field, $allowFields)
+            (is_array($allowFields)) && in_array($field, $allowFields, true)
         ) {
-            if (in_array($field, $arrayFields)) {
+            if (in_array($field, $arrayFields, true)) {
                 switch ($arrayFormat) {
                     case 'json':
                         $value = json_encode((array)$value);

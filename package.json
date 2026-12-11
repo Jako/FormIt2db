@@ -4,7 +4,7 @@
   "description": "FormIt hooks for saving/retrieving xPDO objects",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "1.1.8",
+  "version": "1.2.0",
   "phpversion": "5.6",
   "modxversion": "2.6",
   "startYear": "2013",

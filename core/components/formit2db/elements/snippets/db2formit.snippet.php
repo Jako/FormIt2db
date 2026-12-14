@@ -41,12 +41,29 @@ if ($autoPackage) {
         $modx->log(xPDO::LOG_LEVEL_ERROR, $errorMsg, '', 'db2FormIt Hook');
         return false;
     }
+    // MODX 3 uses the packagename as PHP namespace of the generated classes
+    $isModx3 = class_exists('xPDO\\xPDO');
+    if ($isModx3 && !preg_match('/^[A-Za-z_][A-Za-z0-9_]*(\\\\[A-Za-z_][A-Za-z0-9_]*)*$/', $packagename)) {
+        $errorMsg = 'The packagename property has to be a valid PHP namespace if autoPackage is enabled in MODX 3';
+        $hook->addError('error_message', $errorMsg);
+        $modx->log(xPDO::LOG_LEVEL_ERROR, $errorMsg, '', 'db2FormIt Hook');
+        return false;
+    }
     $schemapath = $modelpath . 'schema/';
     $schemafile = $schemapath . $packagename . '.mysql.schema.xml';
     $manager = $modx->getManager();
     /** @var xPDOGenerator_mysql|xPDOGenerator_sqlsrv|xPDOGenerator_sqlite $generator */
     $generator = $manager->getGenerator();
-    $classname = $generator->getClassName($tablename);
+    $generatedClass = $generator->getClassName($tablename);
+    if ($isModx3) {
+        $classname = $packagename . '\\' . $generatedClass;
+        $baseClass = 'xPDO\\Om\\xPDOObject';
+        $mapfile = $modelpath . str_replace('\\', '/', $packagename) . '/mysql/' . $generatedClass . '.php';
+    } else {
+        $classname = $generatedClass;
+        $baseClass = 'xPDOObject';
+        $mapfile = $modelpath . strtr($packagename, '.', '/') . '/mysql/' . strtolower($generatedClass) . '.map.inc.php';
+    }
     // The system setting is an octal string like '0775'
     $newFolderPermissions = $modx->getOption('new_folder_permissions', null, '0755');
     $newFolderPermissions = is_string($newFolderPermissions) ? octdec($newFolderPermissions) : $newFolderPermissions;
@@ -55,14 +72,17 @@ if ($autoPackage) {
             $modx->log(xPDO::LOG_LEVEL_ERROR, 'Could not create the schema folder ' . $schemapath, '', 'db2FormIt Hook');
         }
         // Use this to create a schema from an existing database
-        if (!$generator->writeSchema($schemafile, $packagename, 'xPDOObject', $prefix, true)) {
+        if (!$generator->writeSchema($schemafile, $packagename, $baseClass, $prefix, true)) {
             $modx->log(xPDO::LOG_LEVEL_ERROR, 'Could not generate XML schema', '', 'db2FormIt Hook');
         }
     }
-    // Generate the model only if the map file is missing or older than the schema (existing class files are never overwritten)
-    $mapfile = $modelpath . strtr($packagename, '.', '/') . '/mysql/' . strtolower($classname) . '.map.inc.php';
+    // Generate the model only if the map is missing or older than the schema (existing domain classes are never overwritten)
     if (file_exists($schemafile) && (!file_exists($mapfile) || filemtime($mapfile) < filemtime($schemafile))) {
-        $generator->parseSchema($schemafile, $modelpath);
+        if ($isModx3) {
+            $generator->parseSchema($schemafile, $modelpath, ['regenerate' => 1, 'update' => 1]);
+        } else {
+            $generator->parseSchema($schemafile, $modelpath);
+        }
         $modx->log(xPDO::LOG_LEVEL_WARN, 'autoPackage parameter active: model generated', '', 'db2FormIt Hook');
     }
     $modx->addPackage($packagename, $modelpath, $prefix);

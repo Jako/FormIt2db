@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.2.0] - 2026-12-11
 
+### Added
+
+- Add the `autoPackage` support for MODX 3 (the `packagename` is used as PHP namespace of the generated classes)
+
 ### Changed
 
 - Compare the field names strictly with the `arrayFields`, `removeFields`, `allowFields` and `ignoreFields` properties
